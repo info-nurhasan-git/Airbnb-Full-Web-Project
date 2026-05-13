@@ -1,0 +1,108 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-5">
+
+  <!-- Heading -->
+  <div class="text-center mb-5">
+
+    <h1 class="fw-bold text-danger">
+      Travel Destinations
+    </h1>
+
+    <p class="text-muted">
+      Explore amazing travel experiences
+    </p>
+
+  </div>
+
+  <!-- Travel Cards -->
+  <div class="row g-4">
+
+    <% travels.forEach((travel) => { %>
+
+      <div class="col-12 col-md-6 col-lg-4">
+
+        <div
+          class="card travel-card border-0 shadow-lg rounded-4 overflow-hidden h-100"
+        >
+
+          <!-- Image -->
+          <img
+            src="<%= travel.image %>"
+            class="card-img-top"
+            alt="travel"
+          >
+
+          <!-- Body -->
+          <div class="card-body d-flex flex-column">
+
+            <h4 class="fw-bold">
+              <%= travel.title %>
+            </h4>
+
+            <p class="text-muted">
+              <i class="ri-map-pin-line"></i>
+              <%= travel.location %>
+            </p>
+
+            <button
+              class="btn btn-danger rounded-pill mt-auto"
+            >
+              Explore Now
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    <% }) %>
+
+  </div>
+
+</div>
+
+<style>
+
+  .travel-card {
+
+    transition: 0.3s ease;
+
+  }
+
+  .travel-card:hover {
+
+    transform: translateY(-10px);
+
+  }
+
+  .card-img-top {
+
+    height: 250px;
+
+    object-fit: cover;
+
+  }
+
+  .btn-danger {
+
+    transition: 0.3s ease;
+
+  }
+
+  .btn-danger:hover {
+
+    transform: scale(1.04);
+
+  }
+
+</style>
+
+<script>
+
+  console.log(
+    "Travel Page Loaded"
+  );
+
+</script>

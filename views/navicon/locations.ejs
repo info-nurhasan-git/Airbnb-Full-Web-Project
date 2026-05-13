@@ -1,0 +1,107 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-5">
+
+  <!-- Heading -->
+  <div class="text-center mb-5">
+
+    <h1 class="fw-bold text-danger">
+      Popular Locations
+    </h1>
+
+    <p class="text-muted">
+      Explore amazing places around the world
+    </p>
+
+  </div>
+
+  <!-- Cards -->
+  <div class="row g-4">
+
+    <% locations.forEach((location) => { %>
+
+      <div class="col-12 col-md-6 col-lg-4">
+
+        <div
+          class="card location-card border-0 shadow-lg rounded-4 overflow-hidden h-100"
+        >
+
+          <!-- Image -->
+          <img
+            src="<%= location.image %>"
+            class="card-img-top"
+            alt="location"
+          >
+
+          <!-- Body -->
+          <div class="card-body text-center">
+
+            <h4 class="fw-bold">
+              <%= location.name %>
+            </h4>
+
+            <p class="text-muted">
+              <%= location.country %>
+            </p>
+
+            <button
+              class="btn btn-danger rounded-pill px-4"
+            >
+              Explore
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    <% }) %>
+
+  </div>
+
+</div>
+
+<style>
+
+  .location-card {
+
+    transition: 0.3s ease;
+
+  }
+
+  .location-card:hover {
+
+    transform: translateY(-10px);
+
+  }
+
+  .card-img-top {
+
+    height: 260px;
+
+    object-fit: cover;
+
+  }
+
+  .btn-danger {
+
+    transition: 0.3s ease;
+
+  }
+
+  .btn-danger:hover {
+
+    transform: scale(1.05);
+
+  }
+
+</style>
+
+<script>
+
+  console.log(
+    "Locations Page Loaded"
+  );
+
+</script>

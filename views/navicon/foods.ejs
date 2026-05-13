@@ -1,0 +1,99 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-5">
+
+  <!-- Heading -->
+  <div class="text-center mb-5">
+
+    <h1 class="fw-bold text-danger">
+      Food Menu (30 Items)
+    </h1>
+
+    <p class="text-muted">
+      Rice • Juices • Cold Drinks • Fast Food
+    </p>
+
+    <div class="d-flex justify-content-center gap-3 mt-3">
+      <a href="/cart" class="btn btn-outline-danger rounded-pill">
+        View Cart (<%= cartCount || 0 %>)
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Food Grid -->
+  <div class="row g-4">
+
+    <% foods.forEach((food) => { %>
+
+      <div class="col-12 col-md-6 col-lg-4 col-xl-3">
+
+        <div class="card food-card border-0 shadow-lg rounded-4 overflow-hidden h-100">
+
+          <!-- Image -->
+          <img
+            src="<%= food.image %>"
+            class="card-img-top"
+            alt="food"
+          >
+
+          <div class="card-body d-flex flex-column">
+
+            <!-- Name -->
+            <h5 class="fw-bold">
+              <%= food.name %>
+            </h5>
+
+            <!-- Rating -->
+            <p class="text-warning mb-1">
+              ⭐ <%= food.rating %> / 5
+            </p>
+
+            <!-- Price -->
+            <h6 class="text-danger fw-bold">
+              ₹ <%= food.price %>
+            </h6>
+
+            <form action="/cart/add" method="POST" class="mt-auto">
+              <input type="hidden" name="itemId" value="<%= food.id %>" />
+              <button class="btn btn-danger rounded-pill w-100" type="submit">
+                Add to Cart
+              </button>
+            </form>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    <% }) %>
+
+  </div>
+
+</div>
+
+<style>
+
+  .food-card {
+    transition: 0.3s ease;
+  }
+
+  .food-card:hover {
+    transform: translateY(-8px);
+  }
+
+  .card-img-top {
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .btn-danger:hover {
+    transform: scale(1.05);
+  }
+
+</style>
+
+<script>
+  console.log("30 Food Items Loaded");
+</script>

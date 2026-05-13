@@ -1,0 +1,120 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-5">
+
+  <!-- Heading -->
+  <div class="text-center mb-5">
+
+    <h1 class="fw-bold text-danger">
+      Luxury Hotels
+    </h1>
+
+    <p class="text-muted">
+      Find the best hotels for your stay
+    </p>
+
+  </div>
+
+  <!-- Hotel Cards -->
+  <div class="row g-4">
+
+    <% hotels.forEach((hotel) => { %>
+
+      <div class="col-12 col-md-6 col-lg-4">
+
+        <div
+          class="card hotel-card border-0 shadow-lg rounded-4 overflow-hidden h-100"
+        >
+
+          <!-- Image -->
+          <img
+            src="<%= hotel.image %>"
+            class="card-img-top"
+            alt="hotel"
+          >
+
+          <!-- Body -->
+          <div class="card-body d-flex flex-column">
+
+            <h4 class="fw-bold">
+              <%= hotel.name %>
+            </h4>
+
+            <p class="text-muted mb-1">
+
+              <i class="ri-map-pin-line"></i>
+
+              <%= hotel.location %>
+
+            </p>
+
+            <h5 class="text-warning fw-bold">
+              <i class="ri-star-fill"></i>
+              <%= hotel.rating %>
+            </h5>
+
+            <h5 class="text-danger fw-bold">
+              <%= hotel.price %>
+            </h5>
+
+            <button
+              class="btn btn-danger rounded-pill mt-auto"
+            >
+              Book Now
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    <% }) %>
+
+  </div>
+
+</div>
+
+<style>
+
+  .hotel-card {
+
+    transition: 0.3s ease;
+
+  }
+
+  .hotel-card:hover {
+
+    transform: translateY(-10px);
+
+  }
+
+  .card-img-top {
+
+    height: 250px;
+
+    object-fit: cover;
+
+  }
+
+  .btn-danger {
+
+    transition: 0.3s ease;
+
+  }
+
+  .btn-danger:hover {
+
+    transform: scale(1.04);
+
+  }
+
+</style>
+
+<script>
+
+  console.log(
+    "Hotels Page Loaded"
+  );
+
+</script>

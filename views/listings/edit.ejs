@@ -1,0 +1,221 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-5">
+
+  <div class="row justify-content-center">
+
+    <div class="col-12 col-md-8 col-lg-6">
+
+      <!-- Card -->
+      <div class="card shadow-lg border-0 rounded-4">
+
+        <div class="card-body p-4">
+
+          <!-- Heading -->
+          <h2 class="text-center fw-bold text-warning mb-4">
+            Edit Listing
+          </h2>
+
+          <!-- Form -->
+          <form
+            action="/listings/<%= listing._id %>?_method=PUT"
+            method="POST"
+            class="needs-validation"
+            novalidate
+          >
+
+            <!-- Title -->
+            <div class="mb-3">
+
+              <label class="form-label fw-semibold">
+                Title
+              </label>
+
+              <input
+                type="text"
+                name="listing[title]"
+                class="form-control"
+                value="<%= listing.title %>"
+                required
+              >
+
+              <div class="invalid-feedback">
+                Please enter title.
+              </div>
+
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+
+              <label class="form-label fw-semibold">
+                Description
+              </label>
+
+              <textarea
+                name="listing[description]"
+                class="form-control"
+                rows="4"
+                required
+              ><%= listing.description %></textarea>
+
+              <div class="invalid-feedback">
+                Please enter description.
+              </div>
+
+            </div>
+
+            <!-- Image URL -->
+            <div class="mb-3">
+
+              <label class="form-label fw-semibold">
+                Image URL
+              </label>
+
+              <input
+                type="url"
+                name="listing[image][url]"
+                class="form-control"
+                value="<%= listing.image.url %>"
+              >
+
+            </div>
+
+            <!-- Price -->
+            <div class="mb-3">
+
+              <label class="form-label fw-semibold">
+                Price
+              </label>
+
+              <input
+                type="number"
+                name="listing[price]"
+                class="form-control"
+                value="<%= listing.price %>"
+                required
+              >
+
+              <div class="invalid-feedback">
+                Please enter price.
+              </div>
+
+            </div>
+
+            <!-- Country -->
+            <div class="mb-3">
+
+              <label class="form-label fw-semibold">
+                Country
+              </label>
+
+              <input
+                type="text"
+                name="listing[country]"
+                class="form-control"
+                value="<%= listing.country %>"
+                required
+              >
+
+              <div class="invalid-feedback">
+                Please enter country.
+              </div>
+
+            </div>
+
+            <!-- Location -->
+            <div class="mb-4">
+
+              <label class="form-label fw-semibold">
+                Location
+              </label>
+
+              <input
+                type="text"
+                name="listing[location]"
+                class="form-control"
+                value="<%= listing.location %>"
+                required
+              >
+
+              <div class="invalid-feedback">
+                Please enter location.
+              </div>
+
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex gap-3">
+
+              <button
+                class="btn btn-warning w-100 rounded-pill py-2 fw-semibold"
+              >
+                Update Listing
+              </button>
+
+              <a
+                href="/listings/<%= listing._id %>"
+                class="btn btn-dark w-100 rounded-pill py-2 fw-semibold"
+              >
+                Cancel
+              </a>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+(() => {
+
+  'use strict'
+
+  const forms =
+    document.querySelectorAll('.needs-validation')
+
+  Array.from(forms).forEach(form => {
+
+    form.addEventListener(
+      'submit',
+      event => {
+
+        if (!form.checkValidity()) {
+
+          event.preventDefault()
+          event.stopPropagation()
+
+        }
+
+        form.classList.add('was-validated')
+
+      },
+      false
+    )
+
+  })
+
+})()
+
+</script>
+
+<style>
+
+.card {
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+</style>

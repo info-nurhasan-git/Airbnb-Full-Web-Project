@@ -1,0 +1,111 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top py-2">
+
+  <div class="container">
+
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold fs-2 text-danger" href="/">
+      Airbnb
+    </a>
+
+    <!-- Mobile Toggle -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar Content -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <!-- Left Side Menu -->
+      <ul class="navbar-nav ms-4 me-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a class="nav-link nav-custom" href="/">
+            Home
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link nav-custom" href="/listings">
+            All Listings
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link nav-custom" href="/listings/contact">
+            Contact
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link nav-custom" href="/listings/new">
+            New Listing
+          </a>
+        </li>
+
+      </ul>
+
+      <!-- Right Buttons -->
+      <div class="d-flex gap-2 align-items-center">
+        <a href="/cart" class="btn btn-outline-danger rounded-pill px-4">
+          Cart (<%= cartCount || 0 %>)
+        </a>
+        <% if(!currentUser) { %>
+          <a href="/login" class="btn btn-outline-danger rounded-pill px-4">
+            Login
+          </a>
+
+          <a href="/signup" class="btn btn-danger rounded-pill px-4">
+            Sign Up
+          </a>
+        <% } else { %>
+          <span class="navbar-text me-3">
+            Welcome, <%= currentUser.username %>
+          </span>
+          <a href="/logout" class="btn btn-outline-danger rounded-pill px-4">
+            Logout
+          </a>
+        <% } %>
+      </div>
+
+    </div>
+
+  </div>
+
+</nav>
+
+<style>
+
+  .nav-custom {
+    color: #222 !important;
+    font-weight: 600;
+    margin-right: 15px;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .nav-custom:hover {
+    color: #dc3545 !important;
+    transform: translateY(-2px);
+  }
+
+  .nav-custom::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #dc3545;
+    left: 0;
+    bottom: 0;
+    transition: 0.3s;
+  }
+
+  .nav-custom:hover::after {
+    width: 100%;
+  }
+
+</style>

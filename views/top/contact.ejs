@@ -1,0 +1,296 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-5">
+
+  <div class="row justify-content-center">
+
+    <div class="col-12 col-md-10 col-lg-8">
+
+      <!-- Contact Card -->
+      <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+        <div class="row g-0">
+
+          <!-- Left Side -->
+          <div
+            class="col-md-5 bg-danger text-white d-flex flex-column justify-content-center p-5"
+          >
+
+            <h2 class="fw-bold mb-4">
+              Contact Airbnb
+            </h2>
+
+            <p class="mb-4">
+              Have questions about listings,
+              bookings, or hosting?
+              Contact us anytime.
+            </p>
+
+            <!-- Contact Info -->
+            <div class="mb-3">
+
+              <h6 class="fw-bold">
+                Email
+              </h6>
+
+              <p>
+                nh5960541@gmail.com
+              </p>
+
+            </div>
+
+            <div class="mb-3">
+
+              <h6 class="fw-bold">
+                Phone
+              </h6>
+
+              <p>
+                +91 9382423855
+              </p>
+
+            </div>
+
+            <div>
+
+              <h6 class="fw-bold">
+                Location
+              </h6>
+
+              <p>
+                Nalhati,West Bengali, India
+              </p>
+
+            </div>
+
+          </div>
+
+          <!-- Right Side -->
+          <div class="col-md-7 bg-white p-5">
+
+            <h3 class="fw-bold mb-4 text-dark">
+              Send Message
+            </h3>
+
+            <!-- FORM -->
+            <form
+              id="whatsappForm"
+              class="needs-validation"
+              novalidate
+            >
+
+              <!-- Name -->
+              <div class="mb-3">
+
+                <label class="form-label fw-semibold">
+                  Full Name
+                </label>
+
+                <input
+                  type="text"
+                  id="name"
+                  class="form-control"
+                  placeholder="Enter your name"
+                  required
+                >
+
+                <div class="invalid-feedback">
+                  Please enter your name.
+                </div>
+
+              </div>
+
+              <!-- Email -->
+              <div class="mb-3">
+
+                <label class="form-label fw-semibold">
+                  Email
+                </label>
+
+                <input
+                  type="email"
+                  id="email"
+                  class="form-control"
+                  placeholder="Enter your email"
+                  required
+                >
+
+                <div class="invalid-feedback">
+                  Please enter valid email.
+                </div>
+
+              </div>
+
+              <!-- Subject -->
+              <div class="mb-3">
+
+                <label class="form-label fw-semibold">
+                  Subject
+                </label>
+
+                <input
+                  type="text"
+                  id="subject"
+                  class="form-control"
+                  placeholder="Enter subject"
+                  required
+                >
+
+                <div class="invalid-feedback">
+                  Please enter subject.
+                </div>
+
+              </div>
+
+              <!-- Message -->
+              <div class="mb-4">
+
+                <label class="form-label fw-semibold">
+                  Message
+                </label>
+
+                <textarea
+                  id="message"
+                  class="form-control"
+                  rows="5"
+                  placeholder="Write your message"
+                  required
+                ></textarea>
+
+                <div class="invalid-feedback">
+                  Please enter message.
+                </div>
+
+              </div>
+
+              <!-- Button -->
+              <button
+                type="submit"
+                class="btn btn-success rounded-pill px-4 py-2 w-100"
+              >
+                Send On WhatsApp
+              </button>
+
+            </form>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Bootstrap Validation + WhatsApp -->
+<script>
+
+  (() => {
+
+    'use strict'
+
+    const forms =
+      document.querySelectorAll(
+        '.needs-validation'
+      )
+
+    Array.from(forms).forEach(form => {
+
+      form.addEventListener(
+        'submit',
+        event => {
+
+          event.preventDefault()
+
+          if (!form.checkValidity()) {
+
+            event.stopPropagation()
+
+            form.classList.add(
+              'was-validated'
+            )
+
+            return
+
+          }
+
+          // Get Form Values
+          let name =
+            document.getElementById("name").value
+
+          let email =
+            document.getElementById("email").value
+
+          let subject =
+            document.getElementById("subject").value
+
+          let message =
+            document.getElementById("message").value
+
+          // ⭐ Your WhatsApp Number
+          let phone =
+            "919382423855"
+
+          // WhatsApp Message
+          let text =
+`*Airbnb Contact Form*%0A%0A
+👤 Name: ${name}%0A
+📧 Email: ${email}%0A
+📌 Subject: ${subject}%0A
+💬 Message: ${message}`
+
+          // WhatsApp URL
+          let whatsappURL =
+`https://wa.me/${phone}?text=${text}`
+
+          // Open WhatsApp
+          window.open(
+            whatsappURL,
+            "_blank"
+          )
+
+          form.classList.add(
+            'was-validated'
+          )
+
+        },
+        false
+      )
+
+    })
+
+  })()
+
+</script>
+
+<style>
+
+  .card {
+    transition: 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+  }
+
+  .form-control {
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  textarea.form-control {
+    resize: none;
+  }
+
+  .btn-success {
+    transition: 0.3s ease;
+  }
+
+  .btn-success:hover {
+    transform: scale(1.03);
+  }
+
+</style>

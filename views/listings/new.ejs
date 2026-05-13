@@ -1,0 +1,194 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-5">
+
+  <div class="row justify-content-center">
+
+    <div class="col-12 col-md-8 col-lg-6">
+
+      <div class="card shadow border-0 rounded-4">
+
+        <div class="card-body p-4">
+
+          <h2 class="text-center fw-bold mb-4 text-danger">
+            Create New Listing
+          </h2>
+
+          <form
+            action="/listings"
+            method="POST"
+            class="needs-validation"
+            novalidate
+          >
+
+            <!-- Title -->
+            <div class="mb-3">
+
+              <label class="form-label fw-semibold">
+                Title
+              </label>
+
+              <input
+                type="text"
+                name="listing[title]"
+                class="form-control"
+                placeholder="Enter title"
+                required
+              >
+
+              <div class="invalid-feedback">
+                Please enter title.
+              </div>
+
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+
+              <label class="form-label fw-semibold">
+                Description
+              </label>
+
+              <textarea
+                name="listing[description]"
+                class="form-control"
+                rows="4"
+                placeholder="Enter description"
+                required
+              ></textarea>
+
+              <div class="invalid-feedback">
+                Please enter description.
+              </div>
+
+            </div>
+
+            <!-- Image URL -->
+            <div class="mb-3">
+
+              <label class="form-label fw-semibold">
+                Image URL
+              </label>
+
+              <input
+                type="url"
+                name="listing[image][url]"
+                class="form-control"
+                placeholder="Enter image URL"
+              >
+
+            </div>
+
+            <!-- Price -->
+            <div class="mb-3">
+
+              <label class="form-label fw-semibold">
+                Price
+              </label>
+
+              <input
+                type="number"
+                name="listing[price]"
+                class="form-control"
+                placeholder="Enter price"
+                required
+              >
+
+              <div class="invalid-feedback">
+                Please enter price.
+              </div>
+
+            </div>
+
+            <!-- Country -->
+            <div class="mb-3">
+
+              <label class="form-label fw-semibold">
+                Country
+              </label>
+
+              <input
+                type="text"
+                name="listing[country]"
+                class="form-control"
+                placeholder="Enter country"
+                required
+              >
+
+              <div class="invalid-feedback">
+                Please enter country.
+              </div>
+
+            </div>
+
+            <!-- Location -->
+            <div class="mb-4">
+
+              <label class="form-label fw-semibold">
+                Location
+              </label>
+
+              <input
+                type="text"
+                name="listing[location]"
+                class="form-control"
+                placeholder="Enter location"
+                required
+              >
+
+              <div class="invalid-feedback">
+                Please enter location.
+              </div>
+
+            </div>
+
+            <!-- Button -->
+            <button class="btn btn-danger w-100 rounded-pill py-2">
+              Add Listing
+            </button>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+(() => {
+
+  'use strict'
+
+  const forms =
+    document.querySelectorAll('.needs-validation')
+
+  Array.from(forms).forEach(form => {
+
+    form.addEventListener(
+      'submit',
+      event => {
+
+        if (!form.checkValidity()) {
+
+          event.preventDefault()
+          event.stopPropagation()
+
+        }
+
+        form.classList.add('was-validated')
+
+      },
+      false
+    )
+
+  })
+
+})()
+
+</script>

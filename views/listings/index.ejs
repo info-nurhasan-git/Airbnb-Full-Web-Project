@@ -1,0 +1,74 @@
+    <% layout("/layouts/boilerplate") %>
+
+     
+<div class="container py-5">
+
+  <div class="row g-4">
+
+    <% allListings.forEach((listing) => { %>
+
+      <!-- Card -->
+      <div class="col-12 col-md-6 col-lg-4">
+
+        <a
+          href="/listings/<%= listing._id %>"
+          class="text-decoration-none"
+        >
+
+          <div class="card h-100 shadow border-0 rounded-4 overflow-hidden listing-card">
+
+            <!-- Image -->
+            <img
+              src="<%= listing.image.url %>"
+              class="card-img-top"
+              alt="image"
+              style="height: 250px; object-fit: cover;"
+            >
+
+            <!-- Body -->
+            <div class="card-body d-flex flex-column">
+
+              <h5 class="card-title fw-bold text-dark">
+                <%= listing.title %>
+              </h5>
+
+              <h6 class="fw-bold text-primary mt-auto">
+                ₹ <%= listing.price %> / night
+              </h6>
+
+              <p class="text-muted mb-3">
+                <%= listing.location %>,
+                <%= listing.country %>
+              </p>
+
+              <button class="btn btn-dark rounded-pill w-100">
+                Book Now
+              </button>
+
+            </div>
+
+          </div>
+
+        </a>
+
+      </div>
+
+    <% }) %>
+
+  </div>
+
+</div>
+
+<style>
+
+.listing-card {
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+.listing-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+</style>

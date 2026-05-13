@@ -1,0 +1,62 @@
+.icon-box {
+  padding: 20px;
+  border-radius: 15px;
+  transition: 0.3s;
+  cursor: pointer;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.icon-box i {
+  font-size: 28px;
+  color: #dc3545;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.icon-box p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.icon-box:hover {
+  transform: translateY(-6px);
+  background: #f8f9fa;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* footer */
+.footer {
+  background: #f8f9fa;
+}
+
+.footer h5,
+.footer h4 {
+  color: #dc3545;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: #555;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  color: #dc3545;
+  padding-left: 5px;
+}
+
+.social-icons a {
+  font-size: 22px;
+  color: #333;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #dc3545;
+  transform: translateY(-3px);
+}
